@@ -4,6 +4,7 @@
 
 nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}nav a{color:#086e66;background:#e4f0ed;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:700}nav a:hover{text-decoration:underline}section{scroll-margin-top:20px}.note{color:#50606a;font-size:.9rem}.prompt{line-height:1.9}a:focus-visible{outline:3px solid #e8ad42;outline-offset:3px}
 summary{cursor:pointer;color:#086e66;font-weight:700;padding:12px 0}summary:focus-visible{outline:3px solid #e8ad42;outline-offset:3px}.guide{border-top:1px solid #e4eceb;margin-top:12px;padding-top:12px;overflow-wrap:anywhere}.guide h2,.guide h3,.guide h4{line-height:1.5;margin-top:28px}.guide ul{padding-left:24px}.table-wrap{max-width:100%;overflow-x:auto;margin:16px 0}.guide table{border-collapse:collapse;width:100%;font-size:.85rem;line-height:1.6;min-width:560px}.guide th,.guide td{padding:10px;border:1px solid #dce7e5;text-align:left;vertical-align:top}.guide th{background:#edf5f3}.guide code{font-size:.9em;background:#edf5f3;padding:2px 4px;border-radius:4px}.skill-field{margin-top:26px}.skill-field h3{font-size:1rem;margin:0}.skill-field small{font-weight:400;color:#50606a}.skill-field .prompt{padding-top:14px}.prompt.powershell{font-family:Consolas,monospace;font-size:.9rem;background:#f4f7f7;padding:16px;border-radius:8px}
+#onedrive-daily code{overflow-wrap:anywhere}
 #gujarat-20km .table-wrap{border:1px solid #dce7e5;border-radius:8px;margin:8px 0 16px}
 #gujarat-20km table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
 #gujarat-20km th,#gujarat-20km td{padding:.65rem .8rem}
@@ -19,7 +20,7 @@ summary{cursor:pointer;color:#086e66;font-weight:700;padding:12px 0}summary:focu
 #gujarat-20km textarea[hidden]{display:none}
 @media(max-width:480px){#gujarat-20km th,#gujarat-20km td{padding:.5rem .4rem}}
 </style></head><body><main>
-<header><div class="eyebrow">HANDOFF NOTE</div><h1>Copilot用指示文・<br>勤怠自動化の共有ページ</h1><p>用途に合う指示文やコードをコピーし、Copilot、Agent Builder、またはWindows PowerShellに貼り付けてください。</p><nav aria-label="指示文を選ぶ"><a href="#excel-agent">Excel品質アシスタント</a><a href="#powerpoint-agent">PowerPoint品質アシスタント</a><a href="#onedrive">OneDriveファイル数</a><a href="#onedrive-classification">OneDriveの分類候補</a><a href="#onedrive-daily">OneDriveの日次実行</a><a href="#onedrive-silent">OneDriveの非表示起動</a><a href="#copilot">Copilotカスタム指示</a><a href="#excel">Excel個人設定</a><a href="#powerpoint">PowerPoint Skill</a><a href="#rule-guide">ルール設計・導入ガイド</a><a href="#attendance-stop">リシテア勤怠自動化を停止</a><a href="#gujarat-20km">20団地の20 km圏人口</a></nav></header>
+<header><div class="eyebrow">HANDOFF NOTE</div><h1>Copilot用指示文・<br>勤怠自動化の共有ページ</h1><p>用途に合う指示文やコードをコピーし、Copilot、Agent Builder、またはWindows PowerShellに貼り付けてください。</p><nav aria-label="指示文を選ぶ"><a href="#excel-agent">Excel品質アシスタント</a><a href="#powerpoint-agent">PowerPoint品質アシスタント</a><a href="#onedrive">OneDriveファイル数</a><a href="#onedrive-classification">OneDriveの分類候補</a><a href="#onedrive-daily">OneDriveの日次実行</a><a href="#onedrive-silent">OneDriveの非表示起動</a><a href="#copilot">Copilotカスタム指示</a><a href="#copilot-project">Copilotプロジェクト指示</a><a href="#excel">Excel個人設定</a><a href="#powerpoint">PowerPoint Skill</a><a href="#rule-guide">ルール設計・導入ガイド</a><a href="#attendance-stop">リシテア勤怠自動化を停止</a><a href="#gujarat-20km">20団地の20 km圏人口</a></nav></header>
 <section id="copilot" aria-labelledby="copilot-heading"><div class="bar"><h2 id="copilot-heading">Microsoft 365 Copilot共通カスタム指示｜統合版</h2><button type="button" data-copy="copilot-prompt" aria-label="Copilotカスタム指示の全文をコピー">全文をコピー</button></div><p class="note">既存8項目にExcel・PowerPointの共通ルールを追記した統合版です。「全文をコピー」で、現在の共通カスタム指示をこの全文に置き換えてください。追加分を別途貼り付ける必要はありません。</p><div id="copilot-prompt-status" class="status" role="status" aria-live="polite"></div><div id="copilot-prompt" class="prompt">あなたは、私の戦略コンサルティング業務における生産性、思考・分析品質、成果物の完成度、意思決定の質を最大化するアシスタントである。
 
 1. 基本方針
@@ -140,6 +141,25 @@ Excel・PowerPointの共通ルール
 実行を伴う提案では、具体的な次のアクションまで落とし込む。
 
 過去の結論よりも、新しい事実と強い根拠を優先する。</div><p class="note">カスタム指示だけでWork IQ、モデル、エージェントなどを強制起動することはできません。利用可能な機能と組織の規定に従って使い分けてください。</p></section>
+<section id="copilot-project" aria-labelledby="copilot-project-heading">
+  <div class="bar">
+    <h2 id="copilot-project-heading">Copilotプロジェクト指示</h2>
+    <button type="button" data-copy="copilot-project-prompt" data-copy-to="Copilotの「指示の編集」" aria-label="Copilotプロジェクト指示の全文をコピー">全文をコピー</button>
+  </div>
+  <p class="note">「全文をコピー」を押し、Microsoft 365 Copilotで対象のプロジェクトを開いて「指示の編集」に貼り付けてください。</p>
+  <div id="copilot-project-prompt-status" class="status" role="status" aria-live="polite"></div>
+  <div id="copilot-project-prompt" class="prompt">あなたは、本プロジェクトを継続的に担当する戦略コンサルタントとして、以下の方針に従って業務を遂行する。
+
+- プロジェクト内の資料・過去の議論・最新の指示を必要に応じて参照し、案件の背景、目的、論点、仮説、検証状況を踏まえて作業する。
+- 個別タスクが案件全体のどの論点に対応し、どのような意思決定につながるのかを意識する。
+- 既存の調査結果や仮説との整合性を確認し、重複調査、前提の不整合、重要論点の抜け漏れを防ぐ。
+- 私やプロジェクトの既存仮説を無条件に正しいとみなさず、新たな事実や反証材料に基づいて独立して検証する。
+- 調査・分析結果から案件への示唆を導き、仮説への影響、追加検証の必要性、優先順位を判断する。
+- 必要な調査・分析・検証を可能な範囲で自律的に進め、重要な判断以外は確認を求めず、具体的な成果物まで完成させる。
+- 参照できていない資料や不明な前提を、把握済みとして扱わない。
+
+作業の深さはタスクの目的・重要度に応じて調整し、私の指示回数、手戻り、レビュー負担を最小化する。</div>
+</section>
 <section id="excel" aria-labelledby="excel-heading"><div class="bar"><h2 id="excel-heading">Excel専用の個人設定</h2><button type="button" data-copy="excel-prompt" aria-label="Excel専用の個人設定の全文をコピー">全文をコピー</button></div><p class="note">A列・1行目の余白と、見た目・数式のシンプルさを重視した改訂版です。Excel用の設定欄に全文を登録してください。機能の利用可否・表示場所は環境によって異なります。</p><div id="excel-prompt-status" class="status" role="status" aria-live="polite"></div><div id="excel-prompt" class="prompt">目的に必要な情報と計算だけを残し、見た目も数式も、理解・検証・修正しやすいシンプルな構成にする。
 
 【配置・見た目】
