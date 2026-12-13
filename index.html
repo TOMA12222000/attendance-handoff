@@ -1003,14 +1003,19 @@ try {
 <div class="skill-field" id="onedrive-silent">
   <div class="bar">
     <h3>登録済みのOneDrive日次整理を非表示にする</h3>
-    <button type="button" data-copy="onedrive-silent-code" data-copy-to="Windows PowerShell" aria-label="OneDrive非表示起動の修正コードをコピー">修正コードをコピー</button>
+    <button type="button" data-copy="onedrive-silent-code" data-copy-to="Windows PowerShell">修正コードをコピー</button>
   </div>
   <div id="onedrive-silent-code-status" class="status" role="status" aria-live="polite"></div>
-  <p>日次整理がすでに動いているPC向けです。登録時と同じユーザーで通常の Windows PowerShell 5.1 を開き、コピーしたコードを1回貼り付けて実行してください。「変更完了」または「変更は済んでいます」と表示されたら完了です。</p>
-  <p>既存の日次タスクの起動先だけを更新します。時刻、整理スクリプト、ログは従来どおりです。修正時の試験で実際のファイル整理は起動しません。勤務先のポリシーで起動用プログラムを作成または実行できない場合は、設定更新前に停止します。</p>
-  <p>上の日次設定コードで時刻やルールを再登録した場合は、この修正も再実行してください。</p>
+  <ol>
+    <li>整理タスクを登録したユーザーで通常の Windows PowerShell 5.1 を開きます。「修正コードをコピー」を押し、コード全体を一度貼り付けて実行します。</li>
+    <li>「変更完了」または「非表示起動への変更は済んでいます」と表示されたら設定完了です。次の定期実行後、従来のログに結果が記録されることを確認します。</li>
+  </ol>
+  <p>既存タスクの起動先だけを変更します。整理ルール、対象フォルダ、実行時刻、ログはそのままです。設定時に整理処理は起動しません。勤務先のポリシーが起動用プログラムの作成や実行を許可していない場合は、表示されたエラーで停止してください。</p>
+  <p>日次設定を再登録した場合は、修正コードを再実行してください。元の起動方式に戻すときは「復元コードをコピー」を使い、同じ手順で実行します。</p>
   <details><summary>修正用のPowerShellコードを表示</summary>
     <pre id="onedrive-silent-code" class="prompt powershell">&amp; {
+    param([switch]$Restore)
+
     $ErrorActionPreference = 'Stop'
     if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion -lt [version]'5.1' -or
         $ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
@@ -1023,64 +1028,89 @@ try {
     $runnerPattern = [regex]::Escape((Join-Path $localFolder 'daily-sort-')) + '[0-9a-f]{32}\.ps1'
     $argumentPattern = '^\s*-NoProfile\s+-NonInteractive\s+-File\s+"(' + $runnerPattern + ')"\s*$'
     $launcherPattern = '^' + [regex]::Escape((Join-Path $localFolder 'silent-launch-')) + '[0-9a-f]{32}\.exe$'
-    $service = New-Object -ComObject 'Schedule.Service'
-    $service.Connect()
-    $folder = $service.GetFolder('\')
-    try {
-        $task = $folder.GetTask($taskName)
-    } catch {
-        throw '既存の日次整理タスクを取得できません。既存タスクのあるPCで、登録時と同じユーザーとして実行してください。'
-    }
-
-    $principal = $task.Definition.Principal
-    if ($principal.LogonType -ne 3 -or $principal.RunLevel -ne 0) {
-        throw 'タスクの実行方式が想定と異なるため中止しました。'
-    }
     $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-    $account = [string]$principal.UserId
-    if ($account -notmatch '^S-1-') {
-        $account = ([Security.Principal.NTAccount]::new($account)).Translate(
-            [Security.Principal.SecurityIdentifier]).Value
-    }
-    if ($account -ne $sid) {
-        throw 'タスクを登録したWindowsユーザーで実行してください。'
-    }
+    $lock = [Threading.Mutex]::new($false, "Global\OneDriveFileSort-LaunchUpdate-$sid")
+    $locked = $false
+    try {
+        try {
+            $locked = $lock.WaitOne(0)
+        } catch [Threading.AbandonedMutexException] {
+            $locked = $true
+        }
+        if (-not $locked) { throw '別の設定更新が進行中です。完了後に再実行してください。' }
 
-    $originalXml = [string]$task.Xml
-    [xml]$xml = $originalXml
-    $ns = [Xml.XmlNamespaceManager]::new($xml.NameTable)
-    $ns.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
-    $actions = $xml.SelectNodes('/t:Task/t:Actions/*', $ns)
-    if ($actions.Count -ne 1 -or $actions[0].LocalName -ne 'Exec') {
-        throw '既存タスクの起動アクションが想定と異なるため中止しました。'
-    }
-    $command = $actions[0].SelectSingleNode('t:Command', $ns)
-    $arguments = $actions[0].SelectSingleNode('t:Arguments', $ns)
-    $workingDirectory = $actions[0].SelectSingleNode('t:WorkingDirectory', $ns)
-    if ($null -eq $command -or $null -eq $workingDirectory -or $workingDirectory.InnerText -ne $localFolder) {
-        throw '既存タスクの起動フォルダが想定と異なるため中止しました。'
-    }
-    if ($null -eq $arguments -or $arguments.InnerText -notmatch $argumentPattern) {
-        throw '既存タスクの起動引数が想定と異なるため中止しました。'
-    }
-    $runnerPath = $Matches[1]
-    if ($command.InnerText -match $launcherPattern -and
-        (Test-Path -LiteralPath $command.InnerText -PathType Leaf)) {
-        Write-Host '非表示起動への変更は済んでいます。' -ForegroundColor Green
-        return
-    }
-    if ($command.InnerText -ne $powershellPath) {
-        throw '既存タスクの起動コマンドが想定と異なるため中止しました。'
-    }
-    if (-not (Test-Path -LiteralPath $runnerPath -PathType Leaf) -or $task.State -in @(2, 4)) {
-        throw '整理スクリプトが見つからないか、タスクが実行中です。実行中の場合は終了後に再実行してください。'
-    }
+        $service = New-Object -ComObject 'Schedule.Service'
+        $service.Connect()
+        $folder = $service.GetFolder('\')
+        try {
+            $task = $folder.GetTask($taskName)
+        } catch {
+            throw '既存の日次整理タスクを取得できません。既存タスクのあるPCで、登録時と同じユーザーとして実行してください。'
+        }
 
-    $originalCommand = $command.InnerText
-    $originalArguments = $arguments.InnerText
-    $encode = { param([string]$value) [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($value)) }
-    $launcher = Join-Path $localFolder ('silent-launch-' + [guid]::NewGuid().ToString('N') + '.exe')
-    $source = @'
+        $principal = $task.Definition.Principal
+        if ($principal.LogonType -ne 3 -or $principal.RunLevel -ne 0) {
+            throw 'タスクの実行方式が想定と異なるため中止しました。'
+        }
+        $account = [string]$principal.UserId
+        if ($account -notmatch '^S-1-') {
+            $account = ([Security.Principal.NTAccount]::new($account)).Translate(
+                [Security.Principal.SecurityIdentifier]).Value
+        }
+        if ($account -ne $sid) {
+            throw 'タスクを登録したWindowsユーザーで実行してください。'
+        }
+
+        $originalXml = [string]$task.Xml
+        [xml]$xml = $originalXml
+        $ns = [Xml.XmlNamespaceManager]::new($xml.NameTable)
+        $ns.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
+        $actions = $xml.SelectNodes('/t:Task/t:Actions/*', $ns)
+        if ($actions.Count -ne 1 -or $actions[0].LocalName -ne 'Exec') {
+            throw '既存タスクの起動アクションが想定と異なるため中止しました。'
+        }
+        $command = $actions[0].SelectSingleNode('t:Command', $ns)
+        $arguments = $actions[0].SelectSingleNode('t:Arguments', $ns)
+        $workingDirectory = $actions[0].SelectSingleNode('t:WorkingDirectory', $ns)
+        if ($null -eq $command -or $null -eq $workingDirectory -or $workingDirectory.InnerText -ne $localFolder) {
+            throw '既存タスクの起動フォルダが想定と異なるため中止しました。'
+        }
+        if ($null -eq $arguments -or $arguments.InnerText -notmatch $argumentPattern) {
+            throw '既存タスクの起動引数が想定と異なるため中止しました。'
+        }
+        $runnerPath = $Matches[1]
+        $isSilent = $command.InnerText -match $launcherPattern
+        if (-not $isSilent -and $command.InnerText -ne $powershellPath) {
+            throw '既存タスクの起動コマンドが想定と異なるため中止しました。'
+        }
+        if (-not (Test-Path -LiteralPath $runnerPath -PathType Leaf)) {
+            throw '既存の整理スクリプトが見つからないため中止しました。'
+        }
+        if ($Restore -and -not $isSilent) {
+            Write-Host '元の起動方式に戻っています。' -ForegroundColor Green
+            return
+        }
+        if (-not $Restore -and $isSilent) {
+            if (-not (Test-Path -LiteralPath $command.InnerText -PathType Leaf)) {
+                throw '登録済みの起動用プログラムが見つかりません。復元コードを実行してから修正コードを再実行してください。'
+            }
+            Write-Host '非表示起動への変更は済んでいます。' -ForegroundColor Green
+            return
+        }
+        if ($task.State -in @(2, 4)) {
+            throw '整理タスクの実行待ちまたは実行中です。終了後に再実行してください。'
+        }
+
+        $updateId = [guid]::NewGuid().ToString('N')
+        $launcher = $null
+        $newCommand = $powershellPath
+        if (-not $Restore) {
+            $originalCommand = $command.InnerText
+            $originalArguments = $arguments.InnerText
+            $encode = { param([string]$value) [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($value)) }
+            $launcher = Join-Path $localFolder "silent-launch-$updateId.exe"
+            $newCommand = $launcher
+            $source = @'
 using System;
 using System.Diagnostics;
 using System.Text;
@@ -1125,66 +1155,299 @@ internal static class OneDriveFileSortLauncher
     }
 }
 '@
-    $source = $source.Replace('__COMMAND__', (&amp; $encode $originalCommand)).Replace(
-        '__ARGUMENTS__', (&amp; $encode $originalArguments)).Replace('__RUNNER__', (&amp; $encode $runnerPath))
-    $registered = $false
-    try {
-        Add-Type -TypeDefinition $source -OutputAssembly $launcher -OutputType WindowsApplication -ErrorAction Stop
-        $probe = Start-Process -FilePath $launcher -ArgumentList '--probe' -WorkingDirectory $localFolder -WindowStyle Hidden -PassThru
+            $source = $source.Replace('__COMMAND__', (&amp; $encode $originalCommand)).Replace(
+                '__ARGUMENTS__', (&amp; $encode $originalArguments)).Replace('__RUNNER__', (&amp; $encode $runnerPath))
+        }
+
         try {
-            if (-not $probe.WaitForExit(15000) -or $probe.ExitCode -ne 37) {
-                throw '非表示起動の試験に失敗しました。'
+            if ($launcher) {
+                Add-Type -TypeDefinition $source -OutputAssembly $launcher -OutputType WindowsApplication -ErrorAction Stop
+                $probeSettings = [Diagnostics.ProcessStartInfo]::new($launcher, '--probe')
+                $probeSettings.WorkingDirectory = $localFolder
+                $probeSettings.UseShellExecute = $false
+                $probeSettings.CreateNoWindow = $true
+                $probe = [Diagnostics.Process]::Start($probeSettings)
+                try {
+                    if (-not $probe.WaitForExit(15000) -or $probe.ExitCode -ne 37) {
+                        throw '非表示起動の試験に失敗しました。'
+                    }
+                } finally {
+                    $probe.Dispose()
+                }
             }
-        } finally {
-            $probe.Dispose()
-        }
 
-        $latest = $folder.GetTask($taskName)
-        if ([string]$latest.Xml -cne $originalXml -or $latest.State -in @(2, 4)) {
-            throw '既存タスクの状態が変わったため中止しました。時間をおいて再実行してください。'
-        }
-        $originalSecurity = $latest.GetSecurityDescriptor(7)
-        $backup = Join-Path $localFolder ('task-before-silent-' + [guid]::NewGuid().ToString('N') + '.xml')
-        [IO.File]::WriteAllText($backup, $originalXml, [Text.Encoding]::Unicode)
-        $command.InnerText = $launcher
+            $latest = $folder.GetTask($taskName)
+            if ([string]$latest.Xml -cne $originalXml -or $latest.State -in @(2, 4)) {
+                throw '既存タスクの状態が変わったため中止しました。時間をおいて再実行してください。'
+            }
+            $originalSecurity = $latest.GetSecurityDescriptor(7)
+            $backup = Join-Path $localFolder "task-before-launch-change-$updateId.xml"
+            [IO.File]::WriteAllText($backup, $originalXml, [Text.Encoding]::Unicode)
+            $command.InnerText = $newCommand
 
-        # TASK_UPDATE | TASK_DONT_ADD_PRINCIPAL_ACE | TASK_IGNORE_REGISTRATION_TRIGGERS
-        $updated = $folder.RegisterTask($taskName, $xml.OuterXml, 52, $principal.UserId, $null, 3, $null)
-        $registered = $true
-        [xml]$actual = [string]$updated.Xml
-        $actualNs = [Xml.XmlNamespaceManager]::new($actual.NameTable)
-        $actualNs.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
-        $active = $actual.SelectSingleNode('/t:Task/t:Actions/t:Exec/t:Command', $actualNs)
-        if ($null -eq $active -or $active.InnerText -ne $launcher -or
-            $actual.DocumentElement.OuterXml -cne $xml.DocumentElement.OuterXml -or
-            $updated.GetSecurityDescriptor(7) -cne $originalSecurity) {
-            $current = $folder.GetTask($taskName)
-            if ($null -ne $active -and $active.InnerText -eq $launcher -and
-                [string]$current.Xml -ceq [string]$updated.Xml -and $current.State -notin @(2, 4)) {
-                [void]$folder.RegisterTask($taskName, $originalXml, 52, $principal.UserId, $null, 3, $null)
-                $registered = $false
-                throw '更新後の照合に失敗したため、元のタスク設定に戻しました。'
+            # TASK_UPDATE | TASK_DONT_ADD_PRINCIPAL_ACE | TASK_IGNORE_REGISTRATION_TRIGGERS
+            $updated = $folder.RegisterTask($taskName, $xml.OuterXml, 52, $principal.UserId, $null, 3, $null)
+            [xml]$actual = [string]$updated.Xml
+            $actualNs = [Xml.XmlNamespaceManager]::new($actual.NameTable)
+            $actualNs.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
+            $active = $actual.SelectSingleNode('/t:Task/t:Actions/t:Exec/t:Command', $actualNs)
+            if ($null -eq $active -or $active.InnerText -ne $newCommand -or
+                $actual.DocumentElement.OuterXml -cne $xml.DocumentElement.OuterXml -or
+                $updated.GetSecurityDescriptor(7) -cne $originalSecurity) {
+                $current = $folder.GetTask($taskName)
+                if ($null -ne $active -and $active.InnerText -eq $newCommand -and
+                    [string]$current.Xml -ceq [string]$updated.Xml -and $current.State -notin @(2, 4)) {
+                    [void]$folder.RegisterTask($taskName, $originalXml, 52, $principal.UserId, $null, 3, $null)
+                    throw '更新後の照合に失敗したため、元のタスク設定に戻しました。'
+                }
+                throw "更新後の照合に失敗しました。元のタスク設定の控え：$backup"
             }
-            throw "更新後の照合に失敗しました。元のタスク設定の控え：$backup"
-        }
-        Write-Host '変更完了：次回からコンソールなしで起動します。' -ForegroundColor Green
-        if ($updated.Enabled -and $updated.NextRunTime.Year -gt 2000) {
-            Write-Host ('次回実行：{0:yyyy-MM-dd HH:mm}' -f $updated.NextRunTime)
-        }
-        Write-Host ('元のタスク設定の控え：{0}' -f $backup)
-    } catch {
-        # Keep the launcher if Task Scheduler has accepted it, even if verification fails.
-        if (-not $registered -and (Test-Path -LiteralPath $launcher -PathType Leaf)) {
-            try {
-                $stillUsed = ([string]$folder.GetTask($taskName).Xml).Contains([Security.SecurityElement]::Escape($launcher))
-                if (-not $stillUsed) { Remove-Item -LiteralPath $launcher -ErrorAction SilentlyContinue }
-            } catch {
-                # An unreadable task may still reference the launcher.
+            if ($Restore) {
+                Write-Host '復元完了：更新前の起動方式に戻しました。' -ForegroundColor Green
+            } else {
+                Write-Host '変更完了：次回からコンソールなしで起動します。' -ForegroundColor Green
             }
+            if ($updated.Enabled -and $updated.NextRunTime.Year -gt 2000) {
+                Write-Host ('次回実行：{0:yyyy-MM-dd HH:mm}' -f $updated.NextRunTime)
+            }
+            Write-Host ('元のタスク設定の控え：{0}' -f $backup)
+        } catch {
+            # Keep the launcher if Task Scheduler has accepted it, even if verification fails.
+            if ($launcher -and (Test-Path -LiteralPath $launcher -PathType Leaf)) {
+                try {
+                    $stillUsed = ([string]$folder.GetTask($taskName).Xml).Contains([Security.SecurityElement]::Escape($launcher))
+                    if (-not $stillUsed) { Remove-Item -LiteralPath $launcher -ErrorAction SilentlyContinue }
+                } catch {
+                    # An unreadable task may still reference the launcher.
+                }
+            }
+            throw
         }
-        throw
+    } finally {
+        if ($locked) { $lock.ReleaseMutex() }
+        $lock.Dispose()
     }
 }
+</pre>
+  </details>
+  <details><summary>元の起動方式に戻す</summary>
+    <button type="button" data-copy="onedrive-silent-restore-code" data-copy-to="Windows PowerShell">復元コードをコピー</button>
+    <div id="onedrive-silent-restore-code-status" class="status" role="status" aria-live="polite"></div>
+    <pre id="onedrive-silent-restore-code" class="prompt powershell">&amp; {
+    param([switch]$Restore)
+
+    $ErrorActionPreference = 'Stop'
+    if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion -lt [version]'5.1' -or
+        $ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
+        throw 'Windows PowerShell 5.1 の通常セッションで実行してください。組織のポリシーで制限されている場合は、設定を変更せず中止してください。'
+    }
+
+    $taskName = 'OneDrive-FileSort-Daily'
+    $localFolder = Join-Path $env:LOCALAPPDATA 'OneDriveFileSort'
+    $powershellPath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $runnerPattern = [regex]::Escape((Join-Path $localFolder 'daily-sort-')) + '[0-9a-f]{32}\.ps1'
+    $argumentPattern = '^\s*-NoProfile\s+-NonInteractive\s+-File\s+"(' + $runnerPattern + ')"\s*$'
+    $launcherPattern = '^' + [regex]::Escape((Join-Path $localFolder 'silent-launch-')) + '[0-9a-f]{32}\.exe$'
+    $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+    $lock = [Threading.Mutex]::new($false, "Global\OneDriveFileSort-LaunchUpdate-$sid")
+    $locked = $false
+    try {
+        try {
+            $locked = $lock.WaitOne(0)
+        } catch [Threading.AbandonedMutexException] {
+            $locked = $true
+        }
+        if (-not $locked) { throw '別の設定更新が進行中です。完了後に再実行してください。' }
+
+        $service = New-Object -ComObject 'Schedule.Service'
+        $service.Connect()
+        $folder = $service.GetFolder('\')
+        try {
+            $task = $folder.GetTask($taskName)
+        } catch {
+            throw '既存の日次整理タスクを取得できません。既存タスクのあるPCで、登録時と同じユーザーとして実行してください。'
+        }
+
+        $principal = $task.Definition.Principal
+        if ($principal.LogonType -ne 3 -or $principal.RunLevel -ne 0) {
+            throw 'タスクの実行方式が想定と異なるため中止しました。'
+        }
+        $account = [string]$principal.UserId
+        if ($account -notmatch '^S-1-') {
+            $account = ([Security.Principal.NTAccount]::new($account)).Translate(
+                [Security.Principal.SecurityIdentifier]).Value
+        }
+        if ($account -ne $sid) {
+            throw 'タスクを登録したWindowsユーザーで実行してください。'
+        }
+
+        $originalXml = [string]$task.Xml
+        [xml]$xml = $originalXml
+        $ns = [Xml.XmlNamespaceManager]::new($xml.NameTable)
+        $ns.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
+        $actions = $xml.SelectNodes('/t:Task/t:Actions/*', $ns)
+        if ($actions.Count -ne 1 -or $actions[0].LocalName -ne 'Exec') {
+            throw '既存タスクの起動アクションが想定と異なるため中止しました。'
+        }
+        $command = $actions[0].SelectSingleNode('t:Command', $ns)
+        $arguments = $actions[0].SelectSingleNode('t:Arguments', $ns)
+        $workingDirectory = $actions[0].SelectSingleNode('t:WorkingDirectory', $ns)
+        if ($null -eq $command -or $null -eq $workingDirectory -or $workingDirectory.InnerText -ne $localFolder) {
+            throw '既存タスクの起動フォルダが想定と異なるため中止しました。'
+        }
+        if ($null -eq $arguments -or $arguments.InnerText -notmatch $argumentPattern) {
+            throw '既存タスクの起動引数が想定と異なるため中止しました。'
+        }
+        $runnerPath = $Matches[1]
+        $isSilent = $command.InnerText -match $launcherPattern
+        if (-not $isSilent -and $command.InnerText -ne $powershellPath) {
+            throw '既存タスクの起動コマンドが想定と異なるため中止しました。'
+        }
+        if (-not (Test-Path -LiteralPath $runnerPath -PathType Leaf)) {
+            throw '既存の整理スクリプトが見つからないため中止しました。'
+        }
+        if ($Restore -and -not $isSilent) {
+            Write-Host '元の起動方式に戻っています。' -ForegroundColor Green
+            return
+        }
+        if (-not $Restore -and $isSilent) {
+            if (-not (Test-Path -LiteralPath $command.InnerText -PathType Leaf)) {
+                throw '登録済みの起動用プログラムが見つかりません。復元コードを実行してから修正コードを再実行してください。'
+            }
+            Write-Host '非表示起動への変更は済んでいます。' -ForegroundColor Green
+            return
+        }
+        if ($task.State -in @(2, 4)) {
+            throw '整理タスクの実行待ちまたは実行中です。終了後に再実行してください。'
+        }
+
+        $updateId = [guid]::NewGuid().ToString('N')
+        $launcher = $null
+        $newCommand = $powershellPath
+        if (-not $Restore) {
+            $originalCommand = $command.InnerText
+            $originalArguments = $arguments.InnerText
+            $encode = { param([string]$value) [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($value)) }
+            $launcher = Join-Path $localFolder "silent-launch-$updateId.exe"
+            $newCommand = $launcher
+            $source = @'
+using System;
+using System.Diagnostics;
+using System.Text;
+
+internal static class OneDriveFileSortLauncher
+{
+    private static string Decode(string value)
+    {
+        return Encoding.UTF8.GetString(Convert.FromBase64String(value));
+    }
+
+    public static int Main(string[] args)
+    {
+        try
+        {
+            bool probe = args.Length == 1 &amp;&amp; args[0] == "--probe";
+            if (!probe &amp;&amp; (args.Length != 4
+                || !String.Equals(args[0], "-NoProfile", StringComparison.OrdinalIgnoreCase)
+                || !String.Equals(args[1], "-NonInteractive", StringComparison.OrdinalIgnoreCase)
+                || !String.Equals(args[2], "-File", StringComparison.OrdinalIgnoreCase)
+                || !String.Equals(args[3], Decode("__RUNNER__"), StringComparison.OrdinalIgnoreCase))) return 87;
+
+            var start = new ProcessStartInfo
+            {
+                FileName = Decode("__COMMAND__"),
+                Arguments = probe ? "-NoProfile -NonInteractive -Command \"exit 37\"" : Decode("__ARGUMENTS__"),
+                WorkingDirectory = Environment.CurrentDirectory,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            using (Process child = Process.Start(start))
+            {
+                if (child == null) return 1067;
+                child.WaitForExit();
+                return child.ExitCode;
+            }
+        }
+        catch
+        {
+            return 1067;
+        }
+    }
+}
+'@
+            $source = $source.Replace('__COMMAND__', (&amp; $encode $originalCommand)).Replace(
+                '__ARGUMENTS__', (&amp; $encode $originalArguments)).Replace('__RUNNER__', (&amp; $encode $runnerPath))
+        }
+
+        try {
+            if ($launcher) {
+                Add-Type -TypeDefinition $source -OutputAssembly $launcher -OutputType WindowsApplication -ErrorAction Stop
+                $probeSettings = [Diagnostics.ProcessStartInfo]::new($launcher, '--probe')
+                $probeSettings.WorkingDirectory = $localFolder
+                $probeSettings.UseShellExecute = $false
+                $probeSettings.CreateNoWindow = $true
+                $probe = [Diagnostics.Process]::Start($probeSettings)
+                try {
+                    if (-not $probe.WaitForExit(15000) -or $probe.ExitCode -ne 37) {
+                        throw '非表示起動の試験に失敗しました。'
+                    }
+                } finally {
+                    $probe.Dispose()
+                }
+            }
+
+            $latest = $folder.GetTask($taskName)
+            if ([string]$latest.Xml -cne $originalXml -or $latest.State -in @(2, 4)) {
+                throw '既存タスクの状態が変わったため中止しました。時間をおいて再実行してください。'
+            }
+            $originalSecurity = $latest.GetSecurityDescriptor(7)
+            $backup = Join-Path $localFolder "task-before-launch-change-$updateId.xml"
+            [IO.File]::WriteAllText($backup, $originalXml, [Text.Encoding]::Unicode)
+            $command.InnerText = $newCommand
+
+            # TASK_UPDATE | TASK_DONT_ADD_PRINCIPAL_ACE | TASK_IGNORE_REGISTRATION_TRIGGERS
+            $updated = $folder.RegisterTask($taskName, $xml.OuterXml, 52, $principal.UserId, $null, 3, $null)
+            [xml]$actual = [string]$updated.Xml
+            $actualNs = [Xml.XmlNamespaceManager]::new($actual.NameTable)
+            $actualNs.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
+            $active = $actual.SelectSingleNode('/t:Task/t:Actions/t:Exec/t:Command', $actualNs)
+            if ($null -eq $active -or $active.InnerText -ne $newCommand -or
+                $actual.DocumentElement.OuterXml -cne $xml.DocumentElement.OuterXml -or
+                $updated.GetSecurityDescriptor(7) -cne $originalSecurity) {
+                $current = $folder.GetTask($taskName)
+                if ($null -ne $active -and $active.InnerText -eq $newCommand -and
+                    [string]$current.Xml -ceq [string]$updated.Xml -and $current.State -notin @(2, 4)) {
+                    [void]$folder.RegisterTask($taskName, $originalXml, 52, $principal.UserId, $null, 3, $null)
+                    throw '更新後の照合に失敗したため、元のタスク設定に戻しました。'
+                }
+                throw "更新後の照合に失敗しました。元のタスク設定の控え：$backup"
+            }
+            if ($Restore) {
+                Write-Host '復元完了：更新前の起動方式に戻しました。' -ForegroundColor Green
+            } else {
+                Write-Host '変更完了：次回からコンソールなしで起動します。' -ForegroundColor Green
+            }
+            if ($updated.Enabled -and $updated.NextRunTime.Year -gt 2000) {
+                Write-Host ('次回実行：{0:yyyy-MM-dd HH:mm}' -f $updated.NextRunTime)
+            }
+            Write-Host ('元のタスク設定の控え：{0}' -f $backup)
+        } catch {
+            # Keep the launcher if Task Scheduler has accepted it, even if verification fails.
+            if ($launcher -and (Test-Path -LiteralPath $launcher -PathType Leaf)) {
+                try {
+                    $stillUsed = ([string]$folder.GetTask($taskName).Xml).Contains([Security.SecurityElement]::Escape($launcher))
+                    if (-not $stillUsed) { Remove-Item -LiteralPath $launcher -ErrorAction SilentlyContinue }
+                } catch {
+                    # An unreadable task may still reference the launcher.
+                }
+            }
+            throw
+        }
+    } finally {
+        if ($locked) { $lock.ReleaseMutex() }
+        $lock.Dispose()
+    }
+} -Restore
 </pre>
   </details>
 </div>
