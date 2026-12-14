@@ -32,7 +32,13 @@
     <p class="actions"><a href="ahmedabad_counts.csv" download>人口集計CSV</a><a href="georeference.json" download>位置合わせJSON</a><a href="gujarat-public-data.zip" download>公開資料を一括取得（ZIP）</a></p>
   </section>
 
-  <section aria-labelledby="fact-heading">
+  <section id="mandal-public"><h2>Mandal周辺・人口分布の検証</h2>
+<p>WorldPop 2025年推計。広域図と詳細図で同じ階級を使用。背景画像の代わりに単色背景でプレビューします。</p>
+<h3>広域</h3><div class="grid"><figure><img src="mandal/regional_total_preview.png" alt="広域の総人口人口密度" loading="lazy"><figcaption>総人口　<a href="mandal/regional_total_heat.png" download>原寸透過PNG</a> ／ <a href="mandal/regional_total.tif" download>GeoTIFF</a></figcaption></figure><figure><img src="mandal/regional_working_age_preview.png" alt="広域の15～64歳人口密度" loading="lazy"><figcaption>15～64歳　<a href="mandal/regional_working_age_heat.png" download>原寸透過PNG</a> ／ <a href="mandal/regional_working_age.tif" download>GeoTIFF</a></figcaption></figure></div><h3>Mandal詳細</h3><div class="grid"><figure><img src="mandal/mandal_detail_total_preview.png" alt="Mandal詳細の総人口人口密度" loading="lazy"><figcaption>総人口　<a href="mandal/mandal_detail_total_heat.png" download>原寸透過PNG</a> ／ <a href="mandal/mandal_detail_total.tif" download>GeoTIFF</a></figcaption></figure><figure><img src="mandal/mandal_detail_working_age_preview.png" alt="Mandal詳細の15～64歳人口密度" loading="lazy"><figcaption>15～64歳　<a href="mandal/mandal_detail_working_age_heat.png" download>原寸透過PNG</a> ／ <a href="mandal/mandal_detail_working_age.tif" download>GeoTIFF</a></figcaption></figure></div>
+<p><a href="mandal/mandal_detail_markers.png" download>20 km円・団地マーカー（透過PNG）</a> ／ <a href="mandal/georeference.json" download>位置合わせ情報（JSON）</a></p>
+<div class="actions"><button type="button" data-copy="mandal-facts" disabled>検証ファクトをコピー</button><a href="mandal/factbook.md" download>Markdownを取得</a><span id="mandal-facts-status" role="status"></span></div>
+<pre id="mandal-facts" tabindex="0">読み込み中</pre></section>
+<section aria-labelledby="fact-heading">
     <h2 id="fact-heading">公開ファクトブック</h2>
     <div class="actions"><button data-copy="facts" type="button" disabled>ファクトブックをコピー</button><a href="factbook.md" download>Markdownを取得</a><span id="facts-status" role="status"></span></div>
     <pre id="facts" tabindex="0">読み込み中</pre>

@@ -1,0 +1,140 @@
+{
+  "regional": {
+    "bounds_epsg3857": [
+      7984947.074601513,
+      2589746.5768629797,
+      8114077.6839217115,
+      2713247.4216457396
+    ],
+    "corners_lat_lon": {
+      "NW": [
+        23.67,
+        71.72999999999999
+      ],
+      "NE": [
+        23.67,
+        72.89000000000001
+      ],
+      "SW": [
+        22.65,
+        71.72999999999999
+      ],
+      "SE": [
+        22.65,
+        72.89000000000001
+      ]
+    },
+    "crs": "EPSG:3857",
+    "pixel_dimensions": [
+      2400,
+      2295
+    ],
+    "aspect_ratio": 1.0457516339869282,
+    "affine_first_six": [
+      53.804420550082575,
+      0.0,
+      7984947.074601513,
+      0.0,
+      -53.81300426264048,
+      2713247.4216457396
+    ],
+    "assets": [
+      {
+        "file": "regional_total_heat.png",
+        "width": 2400,
+        "height": 2295,
+        "map_panel_only": true
+      },
+      {
+        "file": "regional_total.tif",
+        "width": 2400,
+        "height": 2295,
+        "map_panel_only": true
+      },
+      {
+        "file": "regional_working_age_heat.png",
+        "width": 2400,
+        "height": 2295,
+        "map_panel_only": true
+      },
+      {
+        "file": "regional_working_age.tif",
+        "width": 2400,
+        "height": 2295,
+        "map_panel_only": true
+      }
+    ]
+  },
+  "mandal_detail": {
+    "bounds_epsg3857": [
+      7986619.244846255,
+      2642267.5670431615,
+      8058509.204059143,
+      2707622.0754185147
+    ],
+    "corners_lat_lon": {
+      "NW": [
+        23.623709687628363,
+        71.745021360885
+      ],
+      "NE": [
+        23.623709687628363,
+        72.39081985224168
+      ],
+      "SW": [
+        23.084722134000543,
+        71.745021360885
+      ],
+      "SE": [
+        23.084722134000543,
+        72.39081985224168
+      ]
+    },
+    "crs": "EPSG:3857",
+    "pixel_dimensions": [
+      2400,
+      2182
+    ],
+    "aspect_ratio": 1.0999083409715857,
+    "affine_first_six": [
+      29.95414967203668,
+      0.0,
+      7986619.244846255,
+      0.0,
+      -29.951653700895132,
+      2707622.0754185147
+    ],
+    "assets": [
+      {
+        "file": "mandal_detail_markers.png",
+        "width": 2400,
+        "height": 2182,
+        "map_panel_only": true
+      },
+      {
+        "file": "mandal_detail_total_heat.png",
+        "width": 2400,
+        "height": 2182,
+        "map_panel_only": true
+      },
+      {
+        "file": "mandal_detail_total.tif",
+        "width": 2400,
+        "height": 2182,
+        "map_panel_only": true
+      },
+      {
+        "file": "mandal_detail_working_age_heat.png",
+        "width": 2400,
+        "height": 2182,
+        "map_panel_only": true
+      },
+      {
+        "file": "mandal_detail_working_age.tif",
+        "width": 2400,
+        "height": 2182,
+        "map_panel_only": true
+      }
+    ]
+  }
+}

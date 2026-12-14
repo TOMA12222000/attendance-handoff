@@ -1,5 +1,5 @@
 "use strict";
-const files = {facts: "factbook.md", "overlay-prompt": "copilot-overlay.txt"};
+const files = {"mandal-facts": "mandal/factbook.md", facts: "factbook.md", "overlay-prompt": "copilot-overlay.txt"};
 for (const button of document.querySelectorAll("[data-copy]")) {
   const key = button.dataset.copy;
   const body = document.getElementById(key);
