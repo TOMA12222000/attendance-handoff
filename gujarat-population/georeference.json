@@ -1,0 +1,70 @@
+{
+  "area": "Central Ahmedabad demonstration rectangle",
+  "crs": "EPSG:3857",
+  "bounds_epsg3857_w_s_e_n": [
+    8071776.277420267,
+    2630809.3515343005,
+    8088474.201039257,
+    2642906.24976189
+  ],
+  "pixel_size_px_width_height": [
+    900,
+    652
+  ],
+  "affine_first_six": [
+    18.553248465544442,
+    0.0,
+    8071776.277420267,
+    0.0,
+    -18.55352488894121,
+    2642906.24976189
+  ],
+  "aspect_ratio": 1.3803680981595092,
+  "corners_lat_lon": {
+    "NW": [
+      23.09,
+      72.51
+    ],
+    "NE": [
+      23.09,
+      72.66
+    ],
+    "SW": [
+      22.989999999999995,
+      72.51
+    ],
+    "SE": [
+      22.989999999999995,
+      72.66
+    ]
+  },
+  "files": [
+    "ahmedabad_total_heat.png",
+    "ahmedabad_age_heat.png",
+    "ahmedabad_total.tif",
+    "ahmedabad_age.tif"
+  ],
+  "value_unit": "people per ground square kilometre (GeoTIFF)",
+  "nodata": -99999,
+  "density_bins_people_per_km2": [
+    100,
+    500,
+    1500,
+    3000,
+    8000,
+    10000,
+    15000
+  ],
+  "density_colors_low_to_high": [
+    "#f9e9b4",
+    "#f5cf62",
+    "#f2ad36",
+    "#ee831f",
+    "#e3572a",
+    "#b82722",
+    "#942028",
+    "#641631"
+  ],
+  "source": "WorldPop, University of Southampton, Global2 R2025A v1, India, 2025",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>グジャラート州・人口分布分析</title>
+<style>
+  :root{font:16px/1.75 system-ui,sans-serif;background:#f4f7f7;color:#172b34}
+  *{box-sizing:border-box}body{margin:0}main{max-width:1040px;margin:auto;padding:24px 20px 60px}
+  h1{font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.3;margin:.65em 0 .2em}p{margin:.5em 0 1em}
+  a{color:#066a63}section{background:#fff;border:1px solid #dce7e5;border-radius:14px;padding:clamp(16px,3vw,30px);margin-top:22px}
+  h2{font-size:1.28rem;margin:0 0 .65em}.muted{color:#4c6570}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+  figure{margin:0}img{width:100%;height:auto;display:block;background:#f5f8f7;border:1px solid #dce7e5;border-radius:7px}
+  figcaption{margin:.35em 0 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:25rem;overflow:auto;background:#f2f7f7;padding:14px;border:1px solid #dce7e5;font:inherit}
+  .actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:.55em 1em}button{border:0;border-radius:7px;padding:.45em .85em;background:#086e66;color:white;font:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:3px solid #bf8016;outline-offset:3px}
+</style>
+<main>
+  <a href="../">共有ページに戻る</a>
+  <h1>グジャラート州・人口分布分析</h1>
+  <p class="muted">更新 <time datetime="2026-12-14">2026年12月14日</time> ／ 人口データ 2025年（WorldPop推計）</p>
+  <p>Ahmedabad中心部の矩形範囲を例に、人口密度の可視化と地理座標による重ね合わせを確認できます。</p>
+
+  <section aria-labelledby="maps-heading">
+    <h2 id="maps-heading">ヒートマップとデータ</h2>
+    <div class="grid">
+      <figure><img src="ahmedabad_total.png" alt="Ahmedabad中心部の2025年総人口密度" width="1360" height="1120">
+        <figcaption>総人口　<a href="ahmedabad_total.png" download>図を取得</a> ／ <a href="ahmedabad_total_heat.png" download>透過PNG</a> ／ <a href="ahmedabad_total.tif" download>GeoTIFF</a></figcaption></figure>
+      <figure><img src="ahmedabad_age.png" alt="Ahmedabad中心部の2025年15〜64歳人口密度" width="1360" height="1120">
+        <figcaption>15～64歳　<a href="ahmedabad_age.png" download>図を取得</a> ／ <a href="ahmedabad_age_heat.png" download>透過PNG</a> ／ <a href="ahmedabad_age.tif" download>GeoTIFF</a></figcaption></figure>
+    </div>
+    <p class="actions"><a href="ahmedabad_counts.csv" download>人口集計CSV</a><a href="georeference.json" download>位置合わせJSON</a><a href="gujarat-public-data.zip" download>公開資料を一括取得（ZIP）</a></p>
+  </section>
+
+  <section aria-labelledby="fact-heading">
+    <h2 id="fact-heading">公開ファクトブック</h2>
+    <div class="actions"><button data-copy="facts" type="button" disabled>ファクトブックをコピー</button><a href="factbook.md" download>Markdownを取得</a><span id="facts-status" role="status"></span></div>
+    <pre id="facts" tabindex="0">読み込み中</pre>
+  </section>
+
+  <section aria-labelledby="prompt-heading">
+    <h2 id="prompt-heading">Copilot用の画像合成プロンプト</h2>
+    <div class="actions"><button data-copy="overlay-prompt" type="button" disabled>プロンプトをコピー</button><a href="copilot-overlay.txt" download>テキストを取得</a><span id="overlay-prompt-status" role="status"></span></div>
+    <pre id="overlay-prompt" tabindex="0">読み込み中</pre>
+  </section>
+
+  <section aria-labelledby="sources-heading">
+    <h2 id="sources-heading">出典・利用条件</h2>
+    <ul>
+      <li><a href="https://hub.worldpop.org/doi/10.5258/SOTON/WP00839">WorldPop 総人口データ</a></li>
+      <li><a href="https://hub.worldpop.org/geodata/summary?id=104815">WorldPop 年齢・性別人口</a> ／ <a href="https://api.worldpop.org/v3/documentation">WorldPop API</a></li>
+      <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（WorldPop人口データに基づき、地域切り出し・密度変換・着色）</li>
+      <li><a href="https://www.google.com/permissions/geoguidelines/">Googleの地理データ利用ガイドライン</a>（外部で背景を合成する場合）</li>
+    </ul>
+  </section>
+</main>
+<script src="copy.js" defer></script>
+</html>
