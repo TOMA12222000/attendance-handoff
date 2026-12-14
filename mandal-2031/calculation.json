@@ -1,0 +1,26 @@
+{
+  "points_lat_lon": {
+    "mandal": [
+      23.354489577627582,
+      72.06792060656335
+    ],
+    "ukardi": [
+      23.337057,
+      72.07381575
+    ],
+    "ahmedabad": [
+      23.025,
+      72.581
+    ]
+  },
+  "age_15_64": {
+    "mandal": 239462.03011740185,
+    "ukardi": 239833.9956302587,
+    "ahmedabad": 3153770.3325097747
+  },
+  "threshold": 54000,
+  "headcount_plan_fy": 2031,
+  "population_estimate_year": 2025,
+  "required_hires_scenario": 108,
+  "map_fraction_at_or_above": 1.0
+}
