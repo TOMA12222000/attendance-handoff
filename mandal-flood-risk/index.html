@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Mandal工業団地の標高・水系・洪水リスク</title>
+<style>
+:root{font:16px/1.65 system-ui,sans-serif;color:#173145}body{margin:0;background:white}main{max-width:1120px;margin:auto;padding:28px 22px 65px}h1{font-size:2rem;margin:.2em 0}section{border-top:1px solid #dce4e7;margin-top:25px;padding:15px 0}a{color:#07595f}button{font:inherit;background:#116162;color:white;border:0;border-radius:5px;padding:5px 11px;cursor:pointer}nav,.actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.metric{background:#edf4f6;padding:12px}.metric strong{display:block;font-size:1.4rem}.metric small,footer{color:#526673}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}img{display:block;width:100%;height:auto;border:1px solid #dce4e7}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:.5em .62em;white-space:nowrap;text-align:left;border-bottom:1px solid #dce4e7}th{color:white;background:#233b50}dialog{width:min(94vw,1400px);max-height:94vh;overflow:auto;border:0}dialog::backdrop{background:#10202acc}dialog img{margin-top:8px}button:focus-visible,a:focus-visible{outline:3px solid #be8628;outline-offset:3px}#status{position:fixed;right:12px;bottom:12px;background:white}#manual{position:fixed;right:12px;bottom:40px;width:min(86vw,560px);height:170px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+
+:root{background:#fff;font-family:system-ui,"Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1120px}figure{margin:0}h2{font-size:1.25rem}section{border:1px solid #dce4e7;border-radius:12px;padding:clamp(15px,3vw,24px)}header{border-bottom:1px solid #dce7e5;padding-bottom:18px}
+h3{font-size:1rem;margin:.8em 0 .35em}.actions{align-items:center}.actions h3{margin:0}.caption{font-size:.88rem;color:#455e68;line-height:1.6}
+nav{display:flex;gap:.45rem .9rem;flex-wrap:wrap;margin-top:1rem}nav a{font-weight:650}
+.primary{display:inline-block;border-radius:7px;background:#116162;color:#fff;padding:.45em .85em;text-decoration:none;font-weight:650}
+.primary:hover,button:hover{background:#075650}.table-wrap{overflow:auto;margin:.65rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;font-variant-numeric:tabular-nums}td,th{white-space:normal;text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid #dce7e5}th{color:white;background:#233b50}tr:nth-child(even){background:#f8fbfa}
+.notice{padding:.65rem .8rem;border-left:3px solid #9f6228;background:#fff8ef}
+details{margin:.5em 0;border-bottom:1px solid #dce7e5;padding:.4rem 0}summary{cursor:pointer;color:#066a63;font-weight:650}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem}dd{margin:0}dt{font-weight:650}
+.copy-block{border-top:1px solid #dce7e5;padding:.7rem 0}.copy-block p{margin:.3rem 0 .2rem}ul{padding-left:1.25rem}
+dialog{width:min(96vw,1500px);padding:0;border:1px solid #c3d1d1;border-radius:10px;color:#172b34}dialog::backdrop{background:#172b34c8}
+.toolbar{display:flex;gap:.5rem;align-items:center;padding:.6rem .8rem;flex-wrap:wrap}.toolbar form{margin-left:auto}.viewport{overflow:auto;height:min(78vh,900px);background:#f4f7f7}.viewport img{max-width:none;min-width:0;margin:auto;border:0;border-radius:0}
+.copy-help{position:fixed;bottom:12px;right:14px;margin:0;padding:.5rem .9rem;border-radius:7px;background:#162e34;color:white}.copy-help:empty{display:none}
+#manual-copy{width:min(700px,90vw);padding:1rem}#manual-copy textarea{width:100%;min-height:9rem;font:inherit}iframe{max-width:100%}
+@media(max-width:660px){main{padding:14px 10px 35px}section{padding:14px}.table-wrap table{min-width:530px}h1{font-size:1.65rem}dl{grid-template-columns:1fr}dd{margin-bottom:.25rem}}
+</style></head><body><main>
+<header>
+<h1>Mandal工業団地の標高・水系・洪水リスク</h1>
+<p class="muted">調査日 <time datetime="2026-12-14">2026年12月14日</time> ／ グジャラート州 Mandal-Ukardi Industrial Estate</p>
+<p>Mandal工業団地周辺は平坦で、団地北西境界から約150 mに水路がある。広域洪水モデルでは敷地の浸水リスクを判定できず、水路の水位と雨水排水能力の現地確認が必要。</p>
+<div class="actions"><a class="primary" href="mandal_assets.zip" download>成果物を一括取得（ZIP）</a><a href="files/mandal_factbook.xlsx" download>Excelファクトブック</a></div>
+<nav aria-label="ページ内ナビゲーション"><a href="#elevation">標高ヒートマップ</a><a href="#results">調査結果</a><a href="#profiles">地形断面</a><a href="#flood">洪水ハザード</a><a href="#ppt">PowerPoint用</a><a href="#downloads">ファイル・出典</a></nav>
+</header>
+<section id="elevation"><h2>標高ヒートマップ</h2>
+<figure><a href="files/elevation.png" data-zoom="elevation" aria-label="暫定敷地境界と水路を重ねた標高ヒートマップを拡大"><img src="files/elevation.png" alt="暫定敷地境界と水路を重ねた標高ヒートマップ" width="3456" height="1944"></a>
+<figcaption class="actions"><a href="files/elevation.png" data-zoom="elevation">画像を拡大</a><a href="files/elevation.png" download>原寸PNGを取得（3456 × 1944）</a></figcaption></figure>
+<p class="caption">淡いクリーム色は低く、濃い茶色は高い地表面です。ピンクは暫定境界、青系は水系です。図中に縮尺と出典を記載しています。</p>
+<div class="table-wrap"><table id="waters-table"><thead><tr><th scope="col">水路</th><th scope="col">境界からの最短距離</th><th scope="col">水路側の陸地</th><th scope="col">団地側の境界</th><th scope="col">境界－陸地</th></tr></thead><tbody><tr><td>西側水路（名称未確認）</td><td>151 m</td><td>38.6 m</td><td>39.8 m</td><td>+1.2 m</td></tr><tr><td>Kharaghoda</td><td>2.04 km</td><td>39.4 m</td><td>39.2 m</td><td>-0.2 m</td></tr><tr><td>Zinzuwada</td><td>8.72 km</td><td>41.1 m</td><td>39.8 m</td><td>-1.4 m</td></tr></tbody></table></div>
+<p class="caption">地表面標高はCopernicus GLO-30（約30 m、EGM2008）。製品仕様の絶対鉛直精度は4 m未満（LE90）。造成後の地盤高と水位は未確認。距離は暫定境界と水路中心線の最短距離。</p>
+</section>
+<section id="results"><h2>調査結果サマリー</h2>
+<div class="actions"><button type="button" data-copy="summary-table">表をコピー</button><a href="files/results.csv" download>調査結果CSV</a></div>
+<div class="table-wrap"><table id="summary-table"><thead><tr><th scope="col">指標</th><th scope="col">結果</th><th scope="col">区分</th><th scope="col">根拠・条件</th></tr></thead><tbody><tr><td>暫定敷地面積</td><td>約156 ha</td><td>推計</td><td>暫定範囲のUTM面積</td></tr><tr><td>平均地表面標高</td><td>約39.0 m</td><td>推計</td><td>敷地内1,783セルの平均</td></tr><tr><td>地表面標高の範囲</td><td>約37.5～42.0 m</td><td>推計</td><td>敷地内1,783セルの最小～最大</td></tr><tr><td>西側水路まで</td><td>約150 m</td><td>推計</td><td>暫定境界と中心線の最短距離。名称未確認</td></tr><tr><td>Kharaghoda Branch Canalまで</td><td>約2.04 km</td><td>推計</td><td>暫定境界と中心線の最短距離</td></tr><tr><td>Zinzuwada Branch Canalまで</td><td>約8.72 km</td><td>推計</td><td>暫定境界と中心線の最短距離</td></tr><tr><td>広域的な傾斜方向</td><td>南西～西南西</td><td>推計</td><td>半径1・3・7 kmのDSM平面近似</td></tr><tr><td>運河水位・造成後の敷地標高</td><td>未確認</td><td>未確認</td><td>対象区間の水位資料と造成後の実測値が必要</td></tr><tr><td>100年洪水分類のNoData</td><td>247セル</td><td>確認済み</td><td>暫定敷地と交差する元グリッド</td></tr><tr><td>500年洪水分類のNoData</td><td>247セル</td><td>確認済み</td><td>暫定敷地と交差する元グリッド</td></tr></tbody></table></div>
+<p class="caption">確認済みは資料や原データで確認した内容です。推計は暫定境界・モデルからの計算値です。</p>
+<h3>地点別の地表面標高</h3>
+<div class="table-wrap"><table id="point-table"><thead><tr><th scope="col">地点</th><th scope="col">緯度</th><th scope="col">経度</th><th scope="col">標高（EGM2008）</th><th scope="col">区分</th></tr></thead><tbody><tr><td>代表点</td><td>23.354649</td><td>72.063992</td><td>38.6 m</td><td>推定（公開データの解析）</td></tr><tr><td>団地内DSM最低セル</td><td>23.353056</td><td>72.063333</td><td>37.5 m</td><td>推定（公開データの解析）</td></tr><tr><td>Vithalapur</td><td>23.364660</td><td>72.053884</td><td>43.4 m</td><td>推定（公開データの解析）</td></tr><tr><td>Ukardi</td><td>23.337406</td><td>72.081263</td><td>39.8 m</td><td>推定（公開データの解析）</td></tr></tbody></table></div>
+<div class="actions"><button type="button" data-copy="point-table">地点表をコピー</button> <button type="button" data-copy="waters-table">距離・高低差表をコピー</button></div>
+</section>
+<section id="profiles"><h2>地形断面 A～D</h2>
+<figure><a href="files/profiles.png" data-zoom="profiles" aria-label="西側水路・Kharaghoda運河・Zinzuwada運河と工業団地の4断面を拡大"><img src="files/profiles.png" alt="西側水路・Kharaghoda運河・Zinzuwada運河と工業団地の4断面" width="3456" height="1944" loading="lazy"></a>
+<figcaption class="actions"><a href="files/profiles.png" data-zoom="profiles">画像を拡大</a><a href="files/profiles.png" download>原寸PNGを取得（3456 × 1944）</a></figcaption></figure>
+<p>測定ラインは標高図のA～DとKML・GeoJSONで確認できます。測定全長は水路の反対側と団地方向への延長を含みます。Dは団地中央部方向の補足線です。</p>
+<div class="table-wrap"><table id="profile-table"><thead><tr><th scope="col">断面</th><th scope="col">位置</th><th scope="col">測定全長</th><th scope="col">水路から境界</th><th scope="col">水路側の陸地</th><th scope="col">団地側の境界</th><th scope="col">境界－陸地</th></tr></thead><tbody><tr><td>A</td><td>西側水路・最短</td><td>540 m</td><td>151 m</td><td>38.6 m</td><td>39.8 m</td><td>+1.2 m</td></tr><tr><td>B</td><td>Kharaghoda・最短</td><td>2,432 m</td><td>2,042 m</td><td>39.4 m</td><td>39.2 m</td><td>-0.2 m</td></tr><tr><td>C</td><td>Zinzuwada・最短</td><td>9,107 m</td><td>8,717 m</td><td>41.1 m</td><td>39.8 m</td><td>-1.4 m</td></tr><tr><td>D</td><td>西側水路・中央部方向</td><td>792 m</td><td>402 m</td><td>38.8 m</td><td>39.3 m</td><td>+0.5 m</td></tr></tbody></table></div>
+<details><summary>A　西側水路・最短の測点と確認事項</summary>
+      <dl><dt>開始・水路の反対側</dt><dd>23.359601, 72.053846（39.2 m）</dd><dt>終了・団地方向</dt><dd>23.359853, 72.059121（39.0 m）</dd></dl>
+      <p>北西境界の最短線。断面上の陸地は約38.5～39.8 m。 最寄りの水路高水位と北西端の放流口・横断構造物を照合。</p></details><details><summary>B　Kharaghoda・最短の測点と確認事項</summary>
+      <dl><dt>開始・水路の反対側</dt><dd>23.326975, 72.083324（39.5 m）</dd><dt>終了・団地方向</dt><dd>23.347639, 72.075321（38.8 m）</dd></dl>
+      <p>南東側運河の最短線。途中の陸地は約38.9～40.3 mで、連続した下り勾配は確認できない。 現地で堤防高・開口部・溢水時の経路を確認。</p></details><details><summary>C　Zinzuwada・最短の測点と確認事項</summary>
+      <dl><dt>開始・水路の反対側</dt><dd>23.434418, 72.024576（41.1 m）</dd><dt>終了・団地方向</dt><dd>23.358264, 72.058025（38.9 m）</dd></dl>
+      <p>北西の運河からの最短線。8 km圏外まで延長。途中に約37.0～43.6 mの起伏。 高低差だけで長距離の流入経路や到達を判断できない。</p></details><details><summary>D　西側水路・中央部方向の測点と確認事項</summary>
+      <dl><dt>開始・水路の反対側</dt><dd>23.354996, 72.054155（38.9 m）</dd><dt>終了・団地方向</dt><dd>23.360279, 72.059370（39.4 m）</dd></dl>
+      <p>西側水路から団地中央部方向の補足線。陸地は約38.6～39.4 mで平坦。 放流先の水位、道路横断部、排水時の背水を確認。</p></details>
+<p class="notice">図表の数値は地表面標高です。運河・水路の水位は未確認です。</p>
+<div class="actions"><button type="button" data-copy="profile-table">表をコピー</button><a href="files/profile_samples.csv" download>断面470測点のCSV</a><a href="files/mandal_ukardi.kml" download>KML</a></div>
+</section>
+<section id="flood"><h2>100年・500年確率の河川洪水ハザード</h2>
+<figure><a href="files/flood_hazard.png" data-zoom="flood" aria-label="100年・500年確率の河川洪水浸水深と分類セル件数を拡大"><img src="files/flood_hazard.png" alt="100年・500年確率の河川洪水浸水深と分類セル件数" width="3456" height="1944" loading="lazy"></a>
+<figcaption class="actions"><a href="files/flood_hazard.png" data-zoom="flood">画像を拡大</a><a href="files/flood_hazard.png" download>原寸PNGを取得（3456 × 1944）</a></figcaption></figure>
+<div class="table-wrap"><table id="flood-table"><thead><tr><th scope="col">再現期間</th><th scope="col">年間超過確率</th><th scope="col">敷地交差セル</th><th scope="col">NoData (255)</th><th scope="col">Class 0</th><th scope="col">Class 1～4</th><th scope="col">正の深さとの重複</th></tr></thead><tbody><tr><td>100年</td><td>1%</td><td>247</td><td>247</td><td>0</td><td>0</td><td>0.00 ha</td></tr><tr><td>500年</td><td>0.2%</td><td>247</td><td>247</td><td>0</td><td>0</td><td>0.00 ha</td></tr></tbody></table></div>
+<p class="notice"><strong>両ケースとも、敷地に交差する247セルはNoData、Class 0（想定浸水なし）は0セルです。</strong> NoDataは浸水リスクがないことを意味しません。運河の溢水・破堤と豪雨による内水氾濫は別途評価が必要です。</p>
+<p class="caption">浸水深と分類は別の配布レイヤーです。元の約90 m分類セルを集計し、配布元の原本と保存値を照合しました。</p>
+<button type="button" data-copy="flood-table">表をコピー</button>
+</section>
+<section id="ppt"><h2>PowerPoint掲載用</h2>
+<div class="actions"><button type="button" data-copy="ppt-text">掲載文をまとめてコピー</button><a href="files/slide_text.txt" download>テキストを取得</a></div>
+<div class="copy-block"><div class="actions"><h3>スライドタイトル案</h3><button type="button" data-copy="ppt-0">コピー</button></div>
+       <p id="ppt-0">Mandal工業団地の標高・水系・洪水リスク</p></div><div class="copy-block"><div class="actions"><h3>メッセージライン案</h3><button type="button" data-copy="ppt-1">コピー</button></div>
+       <p id="ppt-1">Mandal工業団地周辺は平坦で、団地北西境界から約150 mに水路がある。広域洪水モデルでは敷地の浸水リスクを判定できず、水路の水位と雨水排水能力の現地確認が必要。</p></div><div class="copy-block"><div class="actions"><h3>標高図の凡例</h3><button type="button" data-copy="ppt-2">コピー</button></div>
+       <p id="ppt-2">淡いクリーム色は低い地表面、濃い茶色は高い地表面。ピンクは団地の暫定境界、青は運河、青緑の破線は西側水路。A～Dは地形断面。</p></div><div class="copy-block"><div class="actions"><h3>標高図の脚注</h3><button type="button" data-copy="ppt-3">コピー</button></div>
+       <p id="ppt-3">地表面標高はCopernicus GLO-30（約30 m、EGM2008）。製品仕様の絶対鉛直精度は4 m未満（LE90）。造成後の地盤高と水位は未確認。距離は暫定境界と水路中心線の最短距離。</p></div><div class="copy-block"><div class="actions"><h3>洪水図の脚注</h3><button type="button" data-copy="ppt-4">コピー</button></div>
+       <p id="ppt-4">JRC / CEMS-GloFAS v2.1.2。100年（年超過確率1%）・500年（同0.2%）とも、敷地と交差する247セルはすべてNoData（255）、Class 0は0セル。NoDataは浸水リスクがないことを意味しない。運河の溢水・破堤と豪雨による内水氾濫は別途評価する。</p></div><div class="copy-block"><div class="actions"><h3>出典表記</h3><button type="button" data-copy="ppt-5">コピー</button></div>
+       <p id="ppt-5">標高 Copernicus WorldDEM-30（GLO-30）、境界 JETRO区画図（2025年4月）・Esri World Imagery、水系 © OpenStreetMap contributors、洪水 JRC / CEMS-GloFAS v2.1.2（Source Cooperative配布）。</p></div><div class="copy-block"><div class="actions"><h3>現地ヒアリングで確認する事項</h3><button type="button" data-copy="ppt-6">コピー</button></div>
+       <p id="ppt-6">西側水路の公式名称・中心線と高水位、運河の設計満水位・最高水位・底面高・堤防天端高、団地の造成後の地盤高、雨水放流口や暗渠の底高・通水能力、背水・逆流の有無、過去の浸水履歴。水位と地盤高は同一の水準基準で確認する。</p></div>
+<textarea id="ppt-text" hidden readonly>スライドタイトル案
+Mandal工業団地の標高・水系・洪水リスク
+
+メッセージライン案
+Mandal工業団地周辺は平坦で、団地北西境界から約150 mに水路がある。広域洪水モデルでは敷地の浸水リスクを判定できず、水路の水位と雨水排水能力の現地確認が必要。
+
+標高図の凡例
+淡いクリーム色は低い地表面、濃い茶色は高い地表面。ピンクは団地の暫定境界、青は運河、青緑の破線は西側水路。A～Dは地形断面。
+
+標高図の脚注
+地表面標高はCopernicus GLO-30（約30 m、EGM2008）。製品仕様の絶対鉛直精度は4 m未満（LE90）。造成後の地盤高と水位は未確認。距離は暫定境界と水路中心線の最短距離。
+
+洪水図の脚注
+JRC / CEMS-GloFAS v2.1.2。100年（年超過確率1%）・500年（同0.2%）とも、敷地と交差する247セルはすべてNoData（255）、Class 0は0セル。NoDataは浸水リスクがないことを意味しない。運河の溢水・破堤と豪雨による内水氾濫は別途評価する。
+
+出典表記
+標高 Copernicus WorldDEM-30（GLO-30）、境界 JETRO区画図（2025年4月）・Esri World Imagery、水系 © OpenStreetMap contributors、洪水 JRC / CEMS-GloFAS v2.1.2（Source Cooperative配布）。
+
+現地ヒアリングで確認する事項
+西側水路の公式名称・中心線と高水位、運河の設計満水位・最高水位・底面高・堤防天端高、団地の造成後の地盤高、雨水放流口や暗渠の底高・通水能力、背水・逆流の有無、過去の浸水履歴。水位と地盤高は同一の水準基準で確認する。
+</textarea>
+</section>
+<section id="downloads"><h2>ファイルと出典</h2>
+<p class="actions"><a class="primary" href="mandal_assets.zip" download>成果物を一括取得（ZIP）</a><a href="files/mandal_factbook.xlsx" download>Excelファクトブック（9シート）</a></p>
+<div class="grid"><div><h3>図と表</h3><ul><li><a href="files/elevation.png" download>標高ヒートマップ（PNG）</a></li><li><a href="files/profiles.png" download>地形断面図（PNG）</a></li><li><a href="files/flood_hazard.png" download>洪水ハザードマップ（PNG）</a></li><li><a href="files/mandal_factbook.xlsx" download>Excelファクトブック</a></li><li><a href="files/results.csv" download>調査結果CSV</a></li><li><a href="files/profile_samples.csv" download>断面測点CSV</a></li></ul></div><div><h3>地理データと分析資料</h3><ul><li><a href="files/mandal_ukardi.kml" download>Google Earth用KML</a></li><li><a href="files/mandal_ukardi.kmz" download>Google Earth用KMZ</a></li><li><a href="files/features.geojson" download>境界・水系・断面・測点のGeoJSON</a></li><li><a href="files/summary.md" download>調査サマリー（Markdown）</a></li><li><a href="files/analyze.py" download>分析用Pythonスクリプト</a></li><li><a href="files/metrics.json" download>集計結果JSON</a></li><li><a href="files/data/estate_control.json" download>暫定境界の位置合わせJSON</a></li><li><a href="files/data/osm_snapshot.json" download>OSM抽出データJSON</a></li></ul></div><div><h3>GeoTIFF</h3><ul><li><a href="files/data/dem_glo30.tif" download>標高DSM（GLO-30）</a></li><li><a href="files/data/flood_100.tif" download>100年 想定浸水深</a></li><li><a href="files/data/flood_500.tif" download>500年 想定浸水深</a></li><li><a href="files/data/hazard-rp100.tif" download>100年 洪水分類</a></li><li><a href="files/data/hazard-rp500.tif" download>500年 洪水分類</a></li><li><a href="files/data/permanent-water.tif" download>恒常水域マスク</a></li><li><a href="files/data/spurious-depths.tif" download>過大深度マスク</a></li></ul></div></div>
+<p class="caption">KML・KMZはGoogle Earth用です。GeoJSONとGeoTIFF（EPSG:4326）はQGISで開けます。分析を再現する場合は、analyze.pyとdataフォルダの位置関係を保ちます。</p>
+<details><summary>出典と分析条件</summary><ul><li><a href="https://www.jetro.go.jp/ext_images/world/asia/in/industrial_park/pdf/Mandal_202504.pdf">JETRO区画図（2025年4月）</a> — Esri画像の道路交点等6点に位置合わせした暫定ポリゴン。</li><li><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a> — 平面位置の照合。画像の撮影日は今回未確認。</li><li><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-30</a> — DSM・EGM2008（EPSG:3855）。建物・樹木等を含む。</li><li><a href="https://docs.terrabyte.lrz.de/datasets/dem/cop-dem/">Copernicus DEM 製品仕様</a> — 製品の絶対鉛直精度。個別地点で保証される精度は未確認。</li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap / Overpass</a> — 2026-12-14 08:33 UTCベース。西側水路名称は未確認。</li><li>既存分析の座標条件 — 中心線から暫定境界まで。地理座標EPSG:4326、距離・面積EPSG:32643。</li><li><a href="https://cgiar-climate-data-hub.github.io/catalog/jrc-glofas/">JRC v2.1.2 データ辞書</a> — Class 0は想定浸水なし。255はNoData。浸水深のNoDataは−9999。</li><li><a href="https://confluence.ecmwf.int/pages/viewpage.action?navigatingVersions=true&amp;pageId=340780077">Copernicus CEMS</a> — 主に上流集水面積が約500 km²以上の河川。</li><li><a href="https://demo.ssnnl.in/branch-canals.aspx">SSNNL 支線運河表</a> — Kharaghoda・Zinzuwadaの本線取水測点。対象区間の水位は未確認。</li><li><a href="https://tenders.infralens.in/tender/10-of-2026-27-348461">Vithalapur橋梁入札</a> — 入札測点と最寄りの西側水路を同定できる公式線形は未確認。</li></ul></details>
+</section>
+</main>
+<p id="copy-status" class="copy-help" role="status" aria-live="polite"></p>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="toolbar"><strong id="viewer-title"></strong><button type="button" data-size="fit">全体</button><button type="button" data-size="full">原寸</button>
+  <a id="viewer-file" download>原寸PNGを取得</a><form method="dialog"><button>閉じる</button></form></div>
+  <div class="viewport"><img id="viewer-image" alt=""></div>
+</dialog>
+<dialog id="manual-copy" aria-labelledby="manual-title"><p id="manual-title">Ctrl+Cで選択範囲をコピー</p>
+<textarea readonly aria-label="コピーする内容"></textarea><form method="dialog"><button>閉じる</button></form></dialog>
+<script src="site.js" defer></script></body></html>
