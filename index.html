@@ -20,7 +20,7 @@ summary{cursor:pointer;color:#086e66;font-weight:700;padding:12px 0}summary:focu
 #gujarat-20km textarea[hidden]{display:none}
 @media(max-width:480px){#gujarat-20km th,#gujarat-20km td{padding:.5rem .4rem}}
 </style></head><body><main>
-<header><div class="eyebrow">HANDOFF NOTE</div><h1>Copilot用指示文・<br>勤怠自動化の共有ページ</h1><p>用途に合う指示文やコードをコピーし、Copilot、Agent Builder、またはWindows PowerShellに貼り付けてください。</p><nav aria-label="指示文を選ぶ"><a href="#excel-agent">Excel品質アシスタント</a><a href="#powerpoint-agent">PowerPoint品質アシスタント</a><a href="#onedrive">OneDriveファイル数</a><a href="#onedrive-classification">OneDriveの分類候補</a><a href="#onedrive-daily">OneDriveの日次実行</a><a href="#onedrive-silent">OneDriveの非表示起動</a><a href="#copilot">Copilotカスタム指示</a><a href="#copilot-project">Copilotプロジェクト指示</a><a href="#excel">Excel個人設定</a><a href="#powerpoint">PowerPoint Skill</a><a href="#rule-guide">ルール設計・導入ガイド</a><a href="#attendance-stop">リシテア勤怠自動化を停止</a><a href="#gujarat-20km">20団地の20 km圏人口</a></nav></header>
+<header><div class="eyebrow">HANDOFF NOTE</div><h1>Copilot用指示文・<br>勤怠自動化の共有ページ</h1><p>用途に合う指示文やコードをコピーし、Copilot、Agent Builder、またはWindows PowerShellに貼り付けてください。</p><nav aria-label="指示文を選ぶ"><a href="#excel-agent">Excel品質アシスタント</a><a href="#powerpoint-agent">PowerPoint品質アシスタント</a><a href="#onedrive">OneDriveファイル数</a><a href="#onedrive-classification">OneDriveの分類候補</a><a href="#onedrive-daily">OneDriveの日次実行</a><a href="#onedrive-silent">OneDriveの非表示起動</a><a href="#copilot">Copilotカスタム指示</a><a href="#copilot-project">Copilotプロジェクト指示</a><a href="#excel">Excel個人設定</a><a href="#powerpoint">PowerPoint Skill</a><a href="#rule-guide">ルール設計・導入ガイド</a><a href="#attendance-stop">リシテア勤怠自動化を停止</a><a href="#gujarat-20km">20団地の20 km圏人口</a><a href="./mandal-flood-risk/">Mandalの標高・洪水リスク</a></nav></header>
 <section id="copilot" aria-labelledby="copilot-heading"><div class="bar"><h2 id="copilot-heading">Microsoft 365 Copilot共通カスタム指示｜統合版</h2><button type="button" data-copy="copilot-prompt" aria-label="Copilotカスタム指示の全文をコピー">全文をコピー</button></div><p class="note">既存8項目にExcel・PowerPointの共通ルールを追記した統合版です。「全文をコピー」で、現在の共通カスタム指示をこの全文に置き換えてください。追加分を別途貼り付ける必要はありません。</p><div id="copilot-prompt-status" class="status" role="status" aria-live="polite"></div><div id="copilot-prompt" class="prompt">あなたは、私の戦略コンサルティング業務における生産性、思考・分析品質、成果物の完成度、意思決定の質を最大化するアシスタントである。
 
 1. 基本方針
@@ -1678,7 +1678,7 @@ internal static class OneDriveFileSortLauncher
   </div>
   <p class="note">出典 <a href="https://api.worldpop.org/v3/">WorldPop Global2 R2025A</a>（2025年、約100 m、<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</p>
 </section>
-<section id="gujarat-population"><div class="bar"><h2>グジャラート州・人口分布分析</h2></div><p>2025年の公開人口データを使った地図、ファクトブック、画像合成用プロンプトを掲載しています。</p><a href="./gujarat-population/">人口分布分析を開く</a></section><footer>公開用の一般的な指示文・要件のみを掲載しています。</footer></main><script>
+<section id="gujarat-population"><div class="bar"><h2>グジャラート州・人口分布分析</h2></div><p>2025年の公開人口データを使った地図、ファクトブック、画像合成用プロンプトを掲載しています。</p><a href="./gujarat-population/">人口分布分析を開く</a> ／ <a href="./mandal-flood-risk/">Mandalの標高・水系・洪水リスクを開く</a></section><footer>公開用の一般的な指示文・要件のみを掲載しています。</footer></main><script>
 document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
   const target=document.getElementById(button.dataset.copy);
   const status=document.getElementById(button.dataset.copy+'-status');
