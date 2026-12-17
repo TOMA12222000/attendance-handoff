@@ -18,6 +18,10 @@
     figure{margin:0}
     img{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #dce4e7}
     figcaption{margin-top:.85rem}
+    .table-scroll{overflow-x:auto;margin:.8rem 0}
+    table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+    th,td{padding:.5rem .75rem;border-bottom:1px solid #dce4e7;text-align:left;white-space:nowrap}
+    thead th{background:#233b50;color:white;font-size:.92rem}
     button,.primary{display:inline-block;font:inherit;font-weight:650;background:#116162;color:white;border:0;border-radius:7px;padding:.43em .8em;text-decoration:none;cursor:pointer}
     button:hover,.primary:hover{background:#075650}
     button:focus-visible,a:focus-visible{outline:3px solid #be8628;outline-offset:3px}
@@ -38,6 +42,7 @@
     <p>標高・インフラの重畳図と4本の地形断面を、16:9のPowerPoint 2枚に収録しています。</p>
     <a class="primary" href="godwitt_charal.pptx" download>PowerPointをダウンロード（PPTX）</a>
     <p class="hint">「画像をコピー」で図を貼り付けられます。スライド単位で再利用する場合は、PPTXをPowerPointで開いてスライドをコピーしてください。</p>
+    <a href="#waterway-elevation">変電所周辺の水路沿い標高を見る</a>
   </header>
   <section aria-labelledby="map-title">
     <h2 id="map-title">1. 標高と周辺インフラ</h2>
@@ -52,6 +57,27 @@
       <a href="godwitt_profiles.png" target="_blank" rel="noopener" aria-label="断面図を原寸で開く"><img id="profiles" src="godwitt_profiles.png" alt="Godwitt Charalから周辺インフラへの4本の地形断面" width="3840" height="2160"></a>
       <figcaption class="actions"><button type="button" data-image="profiles">画像をコピー</button><a href="godwitt_profiles.png" download>原寸PNGをダウンロード</a></figcaption>
     </figure>
+  </section>
+  <section id="waterway-elevation" aria-labelledby="waterway-title">
+    <h2 id="waterway-title">変電所周辺の水路沿い標高</h2>
+    <p>各変電所の敷地境界から500 m以内で、公開地図上の水路中心線が通る標高格子を集計しました。</p>
+    <div class="table-scroll">
+      <table id="waterway-table">
+        <thead>
+          <tr><th scope="col">変電所</th><th scope="col">水路沿いの最高値（m）</th><th scope="col">水路沿いの平均値（m）</th><th scope="col">有効セル数</th><th scope="col">最高値地点から変電所境界まで（m）</th><th scope="col">変電所の地表面標高（m）</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bol 2</th><td>27.1</td><td>26.5</td><td>28</td><td>478</td><td>26.7</td></tr>
+          <tr><th scope="row">Charal GIS</th><td>26.4</td><td>25.7</td><td>53</td><td>205</td><td>25.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="copy-waterway">表をコピー</button>
+      <a href="substation_waterway_high_points.csv" download>最高値地点の座標付きCSVをダウンロード</a>
+    </div>
+    <p class="hint">水路が通る約30 m格子を重複なく数えた単純平均です。標高値は地表面（EGM2008）を示し、周囲の陸地や護岸を含む場合があります。水面高・洪水時水位は未確認です。</p>
+    <p class="hint">出典 <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-30</a> ／ OpenStreetMapの水路線形（<a href="https://www.openstreetmap.org/way/1561022465">Bol 2側</a>、<a href="https://www.openstreetmap.org/way/1482375637">Charal GIS側</a>）</p>
   </section>
   <section aria-labelledby="message-title">
     <h2 id="message-title">スライド用メッセージ</h2>
